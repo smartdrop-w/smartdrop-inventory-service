@@ -50,18 +50,6 @@ public class TankController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(created));
     }
 
-    @Operation(summary = "Obtener tanque por ID", description = "Recupera los datos de un tanque por su identificador numérico.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Tanque encontrado", content = @Content(schema = @Schema(implementation = TankResponse.class))),
-            @ApiResponse(responseCode = "404", description = "Tanque no encontrado")
-    })
-    @GetMapping("/{tankId}")
-    public ResponseEntity<TankResponse> getById(@PathVariable Integer tankId) {
-        return tankService.getById(tankId)
-                .map(tank -> ResponseEntity.ok(toResponse(tank)))
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
     @Operation(summary = "Consultar estado operacional y alertas del tanque", description = "Calcula en tiempo real el porcentaje de llenado del tanque y emite banderas de alerta (LOW, CRITICAL).")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Estado del tanque calculado exitosamente", content = @Content(schema = @Schema(implementation = TankStatusResponse.class))),

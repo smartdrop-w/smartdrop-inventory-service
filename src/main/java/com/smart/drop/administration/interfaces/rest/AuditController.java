@@ -43,28 +43,6 @@ public class AuditController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(created));
     }
 
-    @Operation(summary = "Obtener log por ID", description = "Recupera un evento de auditoría por su identificador único.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Log de auditoría encontrado", content = @Content(schema = @Schema(implementation = AuditLogResponse.class))),
-            @ApiResponse(responseCode = "404", description = "Log no encontrado")
-    })
-    @GetMapping("/{logId}")
-    public ResponseEntity<AuditLogResponse> getById(@PathVariable Integer logId) {
-        return auditService.getById(logId)
-                .map(log -> ResponseEntity.ok(toResponse(log)))
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
-    @Operation(summary = "Listar logs por administrador", description = "Recupera todas las acciones de auditoría ejecutadas por un administrador específico.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Logs recuperados exitosamente")
-    })
-    @GetMapping("/admin/{adminId}")
-    public ResponseEntity<List<AuditLogResponse>> getByAdminId(@PathVariable Integer adminId) {
-        List<AuditLogResponse> data = auditService.getByAdminId(adminId).stream().map(this::toResponse).toList();
-        return ResponseEntity.ok(data);
-    }
-
     @Operation(summary = "Listar todos los logs de auditoría", description = "Retorna el historial completo de eventos de auditoría del sistema.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Historial completo de auditoría")
