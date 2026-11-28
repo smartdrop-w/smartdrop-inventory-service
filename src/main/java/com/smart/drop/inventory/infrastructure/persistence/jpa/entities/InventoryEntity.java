@@ -1,18 +1,20 @@
 package com.smart.drop.inventory.infrastructure.persistence.jpa.entities;
 
+import com.smart.drop.shared.domain.model.entities.AuditableModel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "Inventory")
-public class InventoryEntity {
+public class InventoryEntity extends AuditableModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,6 +32,10 @@ public class InventoryEntity {
 
     @Column(name = "NextRefillPrediction")
     private LocalDate nextRefillPrediction;
+
+    @Version
+    @Column(name = "Version")
+    private Long version;
 
     public Integer getInventoryId() {
         return inventoryId;
@@ -70,5 +76,12 @@ public class InventoryEntity {
     public void setNextRefillPrediction(LocalDate nextRefillPrediction) {
         this.nextRefillPrediction = nextRefillPrediction;
     }
-}
 
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+}
