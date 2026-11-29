@@ -62,18 +62,6 @@ public class SensorDeviceController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(created));
     }
 
-    @Operation(summary = "Obtener sensor por ID", description = "Recupera la ficha técnica y estado de un dispositivo sensor registrado.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Dispositivo encontrado", content = @Content(schema = @Schema(implementation = SensorDeviceResponse.class))),
-            @ApiResponse(responseCode = "404", description = "Dispositivo no encontrado")
-    })
-    @GetMapping("/{deviceId}")
-    public ResponseEntity<SensorDeviceResponse> getById(@PathVariable Integer deviceId) {
-        return sensorDeviceService.getById(deviceId)
-                .map(device -> ResponseEntity.ok(toResponse(device)))
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
     @Operation(summary = "Listar sensores por usuario", description = "Retorna todos los sensores instalados para un usuario o cliente específico.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista de sensores recuperada exitosamente")
