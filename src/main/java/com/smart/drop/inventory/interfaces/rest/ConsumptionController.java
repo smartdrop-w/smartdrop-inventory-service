@@ -47,18 +47,6 @@ public class ConsumptionController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(created));
     }
 
-    @Operation(summary = "Obtener consumo por ID", description = "Recupera la transacción de consumo por su identificador numérico.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Consumo encontrado", content = @Content(schema = @Schema(implementation = ConsumptionResponse.class))),
-            @ApiResponse(responseCode = "404", description = "Consumo no encontrado")
-    })
-    @GetMapping("/{consumptionId}")
-    public ResponseEntity<ConsumptionResponse> getById(@PathVariable Integer consumptionId) {
-        return consumptionService.getById(consumptionId)
-                .map(consumption -> ResponseEntity.ok(toResponse(consumption)))
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
     @Operation(summary = "Listar consumos por usuario", description = "Retorna el historial de consumos hídricos de un cliente.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Historial de consumo recuperado")
@@ -67,27 +55,6 @@ public class ConsumptionController {
     public ResponseEntity<List<ConsumptionResponse>> getByUserId(@PathVariable Integer userId) {
         List<ConsumptionResponse> data = consumptionService.getByUserId(userId).stream().map(this::toResponse).toList();
         return ResponseEntity.ok(data);
-    }
-
-    @Operation(summary = "Listar todos los consumos", description = "Retorna la colección completa de transacciones de consumo registradas en la plataforma.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Lista completa de consumos")
-    })
-    @GetMapping
-    public ResponseEntity<List<ConsumptionResponse>> getAll() {
-        List<ConsumptionResponse> data = consumptionService.getAll().stream().map(this::toResponse).toList();
-        return ResponseEntity.ok(data);
-    }
-
-    @Operation(summary = "Eliminar registro de consumo", description = "Remueve un registro de consumo del sistema.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Consumo eliminado exitosamente"),
-            @ApiResponse(responseCode = "404", description = "Consumo no encontrado")
-    })
-    @DeleteMapping("/{consumptionId}")
-    public ResponseEntity<Void> delete(@PathVariable Integer consumptionId) {
-        consumptionService.deleteById(consumptionId);
-        return ResponseEntity.noContent().build();
     }
 
     private ConsumptionResponse toResponse(Consumption consumption) {
