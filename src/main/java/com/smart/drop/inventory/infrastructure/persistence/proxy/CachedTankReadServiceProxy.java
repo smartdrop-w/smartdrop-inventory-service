@@ -43,10 +43,11 @@ public class CachedTankReadServiceProxy implements TankReadService {
             return Optional.empty();
         }
 
-        if (tankCache.containsKey(tankId)) {
+        TankEntity cached = tankCache.get(tankId);
+        if (cached != null) {
             hitCount.incrementAndGet();
             log.debug("[Proxy Cache HIT] Obtenido tanque {} desde memoria en <1ms", tankId);
-            return Optional.of(tankCache.get(tankId));
+            return Optional.of(cached);
         }
 
         missCount.incrementAndGet();
@@ -62,10 +63,11 @@ public class CachedTankReadServiceProxy implements TankReadService {
             return List.of();
         }
 
-        if (userTanksCache.containsKey(userId)) {
+        List<TankEntity> cachedList = userTanksCache.get(userId);
+        if (cachedList != null) {
             hitCount.incrementAndGet();
             log.debug("[Proxy Cache HIT] Obtenida lista de tanques para usuario {} desde caché", userId);
-            return userTanksCache.get(userId);
+            return cachedList;
         }
 
         missCount.incrementAndGet();
@@ -84,6 +86,13 @@ public class CachedTankReadServiceProxy implements TankReadService {
                 userTanksCache.remove(removed.getUserId());
             }
             log.info("[Proxy Cache EVICT] Desalojada caché para tanque {}", tankId);
+        }
+    }
+
+    @Override
+    public void evictUserCache(Integer userId) {
+        if (userId != null) {
+            userTanksCache.remove(userId);
         }
     }
 
