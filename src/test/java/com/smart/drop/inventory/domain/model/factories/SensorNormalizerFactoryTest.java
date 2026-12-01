@@ -17,7 +17,8 @@ class SensorNormalizerFactoryTest {
     void setUp() {
         List<ISensorDataNormalizer> normalizers = List.of(
                 new UltrasonicSensorNormalizer(),
-                new ThermalSensorNormalizer()
+                new ThermalSensorNormalizer(),
+                new PhOpticalSensorNormalizer()
         );
         factory = new SensorNormalizerFactory(normalizers);
     }
@@ -56,5 +57,22 @@ class SensorNormalizerFactoryTest {
         assertThat(reading.normalizedValue()).isEqualTo(20.0);
         assertThat(reading.canonicalUnit()).isEqualTo("CELSIUS");
         assertThat(reading.metricName()).isEqualTo("FERMENTATION_TEMPERATURE");
+    }
+
+    @Test
+    @DisplayName("Debe normalizar lecturas de sensores PH_OPTICAL desde milivoltios a escala canónica pH")
+    void shouldCreatePhOpticalNormalizerAndConvertMillivoltsToPh() {
+        // Arrange: +59.16 mV -> pH 6.0 (Nernst a 25°C)
+        RawSensorPayload raw = new RawSensorPayload("DEV-PH-003", "PH_OPTICAL", 59.16, "MV", System.currentTimeMillis());
+
+        // Act
+        NormalizedTelemetryReading reading = factory.normalizeReading(SensorType.PH_OPTICAL, raw);
+
+        // Assert
+        assertThat(reading.sensorId()).isEqualTo("DEV-PH-003");
+        assertThat(reading.sensorType()).isEqualTo(SensorType.PH_OPTICAL);
+        assertThat(reading.normalizedValue()).isEqualTo(6.0);
+        assertThat(reading.canonicalUnit()).isEqualTo("PH");
+        assertThat(reading.metricName()).isEqualTo("WATER_PH");
     }
 }
