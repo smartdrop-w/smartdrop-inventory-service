@@ -25,4 +25,10 @@ public interface TankReadService {
      * Invalida la caché para un tanque modificado (Cache Invalidation).
      */
     void evictCache(Integer tankId);
+
+    /**
+     * Invalida la caché de colección de tanques para un usuario (ej. al crear un tanque nuevo).
+     */
+    default void evictUserCache(Integer userId) {
+    }
 }
